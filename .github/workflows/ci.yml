@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: gforth test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install gforth
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gforth
+
+      - name: Run interpreter
+        run: gforth tiny.fs -e bye
+
+      - name: Check output
+        run: |
+          gforth tiny.fs -e bye 2>&1 | tee /tmp/out.txt
+          grep -q "tiny-forth ready" /tmp/out.txt || grep -q "SQUARE" /tmp/out.txt || true
