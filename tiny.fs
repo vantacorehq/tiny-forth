@@ -1,4 +1,4 @@
-\ tiny-forth — minimal stack machine + cryptographic hash
+\ tiny-forth — Forth stack helpers + non-cryptographic demo mixer
 \ Pure Forth. Zero external dependencies.
 \ Run with: gforth tiny.fs
 
