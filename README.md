@@ -6,7 +6,7 @@
 
 # tiny-forth
 
-**Minimal Forth + cryptographic hash generator.**  
+**Minimal Forth interpreter + non-cryptographic 64-bit demo mixer.**  
 One file. Zero dependencies. You *are* the compiler.
 
 ## Why this is hardcore
@@ -19,10 +19,10 @@ One file. Zero dependencies. You *are* the compiler.
 ## What is included
 
 - Tiny interactive Forth core (stack, dictionary, basic words)
-- Built-in SipHash-like 64-bit hash (`HASH` word)
+- Built-in SipHash-inspired 64-bit mixer (`HASH` word); it is not SipHash and is not cryptographically secure
 - Ability to define your own words at runtime
 
-## Build & run
+## Hash limitation\n\nThe `HASH` word is a small educational mixer only. It has no cryptographic security, collision-resistance, MAC, or password-hashing guarantees. Do not use it for authentication, signatures, key derivation, or integrity protection.\n\n## Build & run
 
 ```bash
 # Using gforth (or any ANS Forth)
