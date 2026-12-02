@@ -6,21 +6,21 @@
 
 # tiny-forth
 
-**Minimal Forth interpreter + non-cryptographic 64-bit demo mixer.**  
-One file. Zero dependencies. You *are* the compiler.
+**Small Forth helper script + non-cryptographic 64-bit demo mixer.**  
+One source file. Zero third-party dependencies. Runs on a host Forth such as Gforth.
 
 ## Why this is hardcore
 
-- No parentheses, no classic functions — everything is reverse Polish notation.
-- You manually manage the data stack and the return stack.
+- Forth uses a data stack and reverse Polish notation instead of conventional function-call syntax.
+- The script defines a few stack helpers and arithmetic demo words; Gforth provides the interpreter, dictionary, and stacks.
 - Forth was used for NASA spacecraft software and bare-metal bootloaders.
-- The entire system (interpreter + hash) lives in a single self-contained file.
+- The helper words and demo mixer live in one self-contained source file.
 
 ## What is included
 
-- Tiny interactive Forth core (stack, dictionary, basic words)
+- Stack helpers (`2DUP`, `2DROP`, `NIP`, `TUCK`) and small arithmetic examples
 - Built-in SipHash-inspired 64-bit mixer (`HASH` word); it is not SipHash and is not cryptographically secure
-- Ability to define your own words at runtime
+- Definitions can be extended in the host Forth environment
 
 ## Hash limitation
 
