@@ -45,6 +45,7 @@ VARIABLE H0  VARIABLE H1
   CR ." tiny-forth ready." CR
   ." 5 SQUARE = " 5 SQUARE . CR
   ." 3 CUBE   = " 3 CUBE   . CR
+  S" " HASH ." hash(empty) = " . CR
   S" hello" HASH ." hash(hello) = " . CR
   S" world" HASH ." hash(world) = " . CR
 ;
