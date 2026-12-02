@@ -30,7 +30,7 @@ VARIABLE H0  VARIABLE H1
 
 : HASH ( c-addr u -- hash )
   HASH-INIT
-  0 DO
+  0 ?DO
     DUP I + C@ HASH-BYTE
   LOOP DROP
   H0 @ H1 @ XOR ;
