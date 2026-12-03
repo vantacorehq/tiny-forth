@@ -2,13 +2,8 @@
 \ Pure Forth. Zero external dependencies.
 \ Run with: gforth tiny.fs
 
-\ ---------------------------------------------------------------
-\ Core stack helpers
-\ ---------------------------------------------------------------
-: 2DUP  OVER OVER ;
-: 2DROP DROP DROP ;
-: NIP   SWAP DROP ;
-: TUCK  SWAP OVER ;
+\ Stack helpers such as 2DUP, 2DROP, NIP and TUCK are standard
+\ ANS Forth words supplied by the host interpreter.
 
 \ ---------------------------------------------------------------
 \ Simple 64-bit mix (SipHash-inspired, not full SipHash)
@@ -28,7 +23,7 @@ VARIABLE H0  VARIABLE H1
   H0 @ XOR MIX DUP H0 !
   H1 @ XOR MIX H1 ! ;
 
-: HASH ( c-addr u -- hash )
+: MIX-HASH ( c-addr u -- hash )
   HASH-INIT
   0 ?DO
     DUP I + C@ HASH-BYTE
@@ -45,7 +40,7 @@ VARIABLE H0  VARIABLE H1
   CR ." tiny-forth ready." CR
   ." 5 SQUARE = " 5 SQUARE . CR
   ." 3 CUBE   = " 3 CUBE   . CR
-  S" " HASH ." hash(empty) = " . CR
+  S" " MIX-HASH ." hash(empty) = " . CR
   S" hello" HASH ." hash(hello) = " . CR
   S" world" HASH ." hash(world) = " . CR
 ;
