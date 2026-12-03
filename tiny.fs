@@ -41,8 +41,8 @@ VARIABLE H0  VARIABLE H1
   ." 5 SQUARE = " 5 SQUARE . CR
   ." 3 CUBE   = " 3 CUBE   . CR
   S" " MIX-HASH ." hash(empty) = " . CR
-  S" hello" HASH ." hash(hello) = " . CR
-  S" world" HASH ." hash(world) = " . CR
+  S" hello" MIX-HASH ." hash(hello) = " . CR
+  S" world" MIX-HASH ." hash(world) = " . CR
 ;
 
 DEMO
